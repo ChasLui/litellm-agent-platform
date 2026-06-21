@@ -1,70 +1,83 @@
-# LiteLLM Agent Platform
+# LiteLLM Agent Control Plane
 
-LiteLLM Agent Platform lets you run a harness (Claude Code, Codex, Hermes) as a service. They select a harness, tools, and a system prompt, deploy it, and can start running and managing agents.
+1 place to call all your agents - OpenCode, Hermes, Claude
+Managed Agents, Cursor Agents API, Deep Agents.
 
- 
-LiteLLM Agent Platform manages:
- 
-- **Unified interface for harnesses** - swap between Claude Code, Codex, Hermes, PI AI
+[![Discord](https://img.shields.io/badge/Discord-Chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/Nkxw3rm3EE)
+
+![LiteLLM Agent Platform dashboard](https://github.com/user-attachments/assets/04333758-829c-4b19-bde3-23ade37bb9f1)
+
+LiteLLM Agent Control Plane sits on top of any runtime. Pick a runtime, create an
+agent, give your team one UI.
+
+It manages:
+
+- **Unified API across runtimes** - one API to create and run agents,
+  regardless of the runtime underneath
+- **Access** - developers create and run agents here, no Bedrock or Anthropic
+  console access required
 - **Session management** - persistent agent sessions across runs
 - **CRON schedules** - run agents on a schedule
 - **Memory** - agents remember context across sessions
 
+## Quick Start
+
+Prerequisite: Docker Desktop.
+
+```bash
+docker compose --profile opencode up
+```
+
+Open [http://localhost:4000](http://localhost:4000) and sign in with the
+master key (`sk-local` by default). Compose starts the LiteLLM Agent Platform
+web/API service, a Postgres database, the OpenCode template runtime, and
+registers `local-opencode` in the UI automatically.
+
+To start only the base LAP stack:
+
+```bash
+docker compose up
+```
+
+To start other template runtime profiles and add them to the UI automatically:
+
+```bash
+docker compose --profile deepagents up
+docker compose --profile hermes up
+docker compose --profile openclaw up
+docker compose --profile opencode --profile deepagents up
+```
+
+Profiles register `local-opencode`, `local-deepagents`, `local-hermes`, and
+`local-openclaw`
+through the LAP API after the services are healthy. Add provider credentials in
+Settings before running agents against a hosted model provider.
+
 ## Usage: Create an Agent
 
-### Make an agent in the UI
+### 1. Make an agent in the UI
 
-Select a harness, attach your tools, set a system prompt, and deploy.
+![Create agent screen](https://github.com/user-attachments/assets/d2083454-b7c1-4337-b2c2-4c4ba99991b6)
 
-> _[ screenshot: select a harness ]_
+### 2. Select tools and skills to connect to your agent
 
-1. **Select a harness.** Claude Code, Codex, Hermes, or OpenCode.
-2. **Set it up.** Attach your tools and a system prompt. Your MCP servers and keys are already there from when you signed in.
-3. **Deploy it.** One click. Then start running and managing agents from the UI or an API.
+![Select tools and skills](https://github.com/user-attachments/assets/efd59a4e-dcc7-487a-923b-005ac44b44b0)
 
-> _[ screenshot: set up the agent ]_
+### 3. Use your agent
 
-> _[ screenshot: deploy and run ]_
+Select your agent and the runtime you want to run it on.
 
-### Your tools are already connected
+![Run agent on a runtime](https://github.com/user-attachments/assets/be9cfd8c-4475-4309-bed0-4edcd7dd1de1)
 
-Add a key to the platform once. When you sign in, your GitHub and AWS MCPs are already there. You do not add them again. The agent just uses the keys.
+## Supported Agent Runtimes
 
-## Usage: Create an Agent API
-
-Everything you can make in the UI you can make over the API.
-
-### Create an agent
-
-```bash
-curl http://localhost:4000/agents -X POST \
-  -H "Authorization: Bearer $LITELLM_KEY" \
-  -d '{
-    "name": "ci-fixer",
-    "harness": "claude-code",
-    "model": "anthropic/claude-sonnet-4-5",
-    "system_prompt": "You monitor CI and fix failing checks.",
-    "tools": ["github", "aws"]
-  }'
-```
-
-### Run the agent
-
-```bash
-curl http://localhost:4000/agents/ci-fixer/runs -X POST \
-  -H "Authorization: Bearer $LITELLM_KEY" \
-  -d '{ "input": "Fix the failing CI check on PR #418" }'
-```
-
-
-## Supported Harnesses
-
-- Claude Code
-- Codex
-- Hermes
-- OpenCode
-
+- Claude Managed Agents
+- Cursor Agents API
+- OpenCode Agents
+- OpenClaw Agents
+- Deep Agents
+- Hermes Agent
 
 ## Contributing
 
-PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+PRs welcome. See [docs/engineering/contributing.mdx](docs/engineering/contributing.mdx).

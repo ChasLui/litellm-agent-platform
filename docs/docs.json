@@ -1,0 +1,211 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "name": "🚄 LiteLLM Agent Platform",
+  "favicon": "/images/wordmark-light.svg",
+  "logo": {
+    "light": "/images/wordmark-light.svg",
+    "dark": "/images/wordmark-dark.svg"
+  },
+  "colors": {
+    "primary": "#7C3AED",
+    "light": "#A78BFA",
+    "dark": "#000000"
+  },
+  "background": {
+    "decoration": "grid",
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#0A0A0A"
+    }
+  },
+  "appearance": {
+    "default": "light"
+  },
+  "api": {
+    "openapi": "openapi.json",
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": ["curl", "python", "javascript"],
+      "autogenerate": true
+    }
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/LiteLLM-Labs/litellm-agent-platform"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/quickstart/claude-managed-agents",
+      "destination": "/runtimes/claude-managed-agents",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/gemini-antigravity",
+      "destination": "/runtimes/gemini-antigravity",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/cursor",
+      "destination": "/runtimes/cursor",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/opencode",
+      "destination": "/runtimes/opencode",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/deepagents",
+      "destination": "/runtimes/deepagents",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/pydantic-deepagents",
+      "destination": "/runtimes/pydantic-deepagents",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/openclaw",
+      "destination": "/runtimes/openclaw",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart/elastic-runtime",
+      "destination": "/runtimes/elastic-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/changelog",
+      "destination": "/introduction",
+      "permanent": true
+    },
+    {
+      "source": "/changelog/overview",
+      "destination": "/introduction",
+      "permanent": true
+    }
+  ],
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Runtimes",
+            "pages": [
+              "runtimes/claude-managed-agents",
+              "runtimes/gemini-antigravity",
+              "runtimes/cursor",
+              "runtimes/opencode",
+              "runtimes/deepagents",
+              "runtimes/pydantic-deepagents",
+              "runtimes/openclaw",
+              "runtimes/elastic-runtime"
+            ]
+          },
+          {
+            "group": "Channels",
+            "pages": [
+              "channels/ui",
+              "channels/api",
+              "channels/webhook",
+              "channels/slack",
+              "channels/teams",
+              "channels/google-chat"
+            ]
+          },
+          {
+            "group": "Learn",
+            "pages": [
+              "learn/architecture",
+              "learn/auth",
+              "learn/mcp"
+            ]
+          },
+          {
+            "group": "Engineering",
+            "pages": [
+              "engineering/debugging",
+              "engineering/contributing",
+              "engineering/sdk-api-contract"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["api-reference/overview"]
+          },
+          {
+            "group": "Agents",
+            "pages": [
+              "api-reference/agents/list",
+              "api-reference/agents/create",
+              "api-reference/agents/get",
+              "api-reference/agents/update",
+              "api-reference/agents/delete"
+            ]
+          },
+          {
+            "group": "Sessions",
+            "pages": [
+              "api-reference/sessions/create",
+              "api-reference/sessions/send-event",
+              "api-reference/sessions/stream"
+            ]
+          },
+          {
+            "group": "Runtimes",
+            "pages": [
+              "api-reference/runtimes/list-built-in",
+              "api-reference/runtimes/save-credentials",
+              "api-reference/runtimes/delete-credentials",
+              "api-reference/runtimes/list",
+              "api-reference/runtimes/create",
+              "api-reference/runtimes/update",
+              "api-reference/runtimes/delete"
+            ]
+          },
+          {
+            "group": "Gateway",
+            "pages": [
+              "api-reference/messages",
+              "api-reference/models",
+              "api-reference/mcp"
+            ]
+          },
+          {
+            "group": "API Keys",
+            "pages": [
+              "api-reference/keys/list",
+              "api-reference/keys/create",
+              "api-reference/keys/delete"
+            ]
+          },
+          {
+            "group": "System",
+            "pages": [
+              "api-reference/system/health",
+              "api-reference/system/capabilities"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
